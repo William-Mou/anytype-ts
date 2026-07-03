@@ -13,6 +13,7 @@ const PageMainSettingsExportIndex = forwardRef<I.PageRef, Props>((props, ref) =>
 	const items = [
 		{ id: 'markdown', name: 'Markdown' },
 		{ id: 'protobuf', name: 'Any-Block', isApp: true },
+		{ id: 'auto', name: translate('popupSettingsExportAutoMenu'), icon: 'menu/action/download' },
 	];
 
 	const onClick = (id: string) => {
@@ -28,7 +29,7 @@ const PageMainSettingsExportIndex = forwardRef<I.PageRef, Props>((props, ref) =>
 
 		return (
 			<div className={cn.join(' ')} onClick={() => onClick(item.id)} >
-				<Icon name={`import/${item.id}`} size={item.isApp ? 18 : 40} />
+				<Icon name={item.icon || `import/${item.id}`} size={item.isApp ? 18 : 40} />
 				<div className="name">{item.name}</div>
 			</div>
 		);

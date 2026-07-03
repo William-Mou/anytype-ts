@@ -16,6 +16,7 @@ export * from './syncStatus';
 export * from './publish';
 export * from './sidebar';
 export * from './sparkOnboarding';
+export * from './autoExport';
 
 export * from './block';
 export * from './block/dataview';

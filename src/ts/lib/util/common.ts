@@ -1302,7 +1302,7 @@ class UtilCommon {
 		return [
 			'spaceIndex', 'spaceStorage', 'spaceShare', 'spaceNotifications',
 			'importIndex', 'importNotion', 'importNotionWarning', 'importCsv', 'importObsidian',
-			'exportIndex', 'exportProtobuf', 'exportMarkdown',
+			'exportIndex', 'exportProtobuf', 'exportMarkdown', 'exportAuto',
 			'set', 'relation', 'archive',
 		];
 	};

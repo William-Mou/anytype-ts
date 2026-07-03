@@ -4,6 +4,7 @@ import * as I from 'Interface';
 import * as M from 'Model';
 import Storage from 'Lib/storage';
 import { focus } from 'Lib/focus';
+import { getAutoExportService } from 'Lib/service/autoExport';
 
 const TYPE_KEYS = {
 	default: [
@@ -430,6 +431,8 @@ class UtilData {
 
 		U.Common.applyAutoDownload(S.Common.autoDownload);
 
+		getAutoExportService().restart();
+
 		this.getMembershipData();
 
 		U.Subscription.createGlobal(() => {
@@ -482,6 +485,7 @@ class UtilData {
 		};
 
 		C.WalletCloseSession(token, () => {
+			getAutoExportService().stop();
 			S.Auth.tokenSet('');
 			dispatcher.stopStream();
 			callBack?.();

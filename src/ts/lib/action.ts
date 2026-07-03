@@ -607,21 +607,37 @@ class Action {
 	 * @param {function} [callBack] - Optional callback after export.
 	 */
 	export (spaceId: string, ids: string[], type: I.ExportType, param: any, onSelectPath?: () => void, callBack?: (message: any) => void): void {
-		const { zip, nested, files, archived, json, route } = param;
-
 		this.openDirectoryDialog({ buttonLabel: translate('commonExport') }, paths => {
 			onSelectPath?.();
+			this.exportToPath(spaceId, ids, type, param, paths[0], true, callBack);
+		});
+	};
 
-			C.ObjectListExport(spaceId, paths[0], ids, type, zip, nested, files, archived, json, (message: any) => {
-				if (message.error.code) {
-					return;
-				};
+	/**
+	 * Exports objects to a given directory without showing a folder dialog.
+	 * @param {string} spaceId - The space ID.
+	 * @param {string[]} ids - The object IDs to export. Empty array exports the whole space.
+	 * @param {I.ExportType} type - The export type.
+	 * @param {any} param - Export parameters.
+	 * @param {string} exportPath - Destination directory path.
+	 * @param {boolean} [openPathAfter] - Whether to open the export folder after completion.
+	 * @param {function} [callBack] - Optional callback after export.
+	 */
+	exportToPath (spaceId: string, ids: string[], type: I.ExportType, param: any, exportPath: string, openPathAfter?: boolean, callBack?: (message: any) => void): void {
+		const { zip, nested, files, archived, json, route } = param;
 
-				this.openPath(paths[0]);
-				analytics.event('Export', { type, middleTime: message.middleTime, route });
-
+		C.ObjectListExport(spaceId, exportPath, ids, type, zip, nested, files, archived, json, (message: any) => {
+			if (message.error.code) {
 				callBack?.(message);
-			});
+				return;
+			};
+
+			if (openPathAfter) {
+				this.openPath(exportPath);
+			};
+
+			analytics.event('Export', { type, middleTime: message.middleTime, route });
+			callBack?.(message);
 		});
 	};
 
